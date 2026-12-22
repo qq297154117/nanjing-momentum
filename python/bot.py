@@ -95,7 +95,7 @@ class Venue:
 
     def positions(self) -> dict[str, dict]:
         raw = http_json(f"{self.base}/v1/positions", self.key)
-        items = raw.get("positions", raw) if isinstance(raw, dict) else raw
+        items = raw.get("items", raw.get("positions", [])) if isinstance(raw, dict) else raw
         out: dict[str, dict] = {}
         for item in items or []:
             sym = item.get("symbol")
